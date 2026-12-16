@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>찐이 스튜디오 · 1인 AI 오피스</title>
+  <style>
+    :root {
+      --bg: #f6f4fb;
+      --bg-grad: linear-gradient(135deg, #f3efff 0%, #eefaf6 55%, #fff3f8 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --border: #e6e0f3;
+      --text: #262235;
+      --muted: #76708a;
+      --purple: #7b5cf6;
+      --purple-soft: #efeaff;
+      --mint: #16b892;
+      --mint-soft: #e3faf3;
+      --pink: #ec5b98;
+      --pink-soft: #ffeaf3;
+      --amber: #f59e0b;
+      --amber-soft: #fff6e0;
+      --blue: #3b82f6;
+      --blue-soft: #e8f1ff;
+      --shadow: 0 10px 30px rgba(84, 62, 138, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 12px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd6ea, #dcd0ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(123, 92, 246, 0.16);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--purple);
+      text-transform: uppercase;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+    .brand-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--mint-soft);
+      color: #0e8266;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(22, 184, 146, 0.22);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--purple); color: var(--purple); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7b5cf6, #9b6cf8);
+      color: #fff;
+      border: none;
+    }
+    .btn-primary:hover { color: #fff; opacity: 0.94; }
+
+    /* Stats & AI team strip */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: #faf9fd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .ai-chip .state-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .st-working { background: var(--mint); }
+    .st-done { background: var(--purple); }
+    .st-ready { background: var(--amber); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.85);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+      box-shadow: 0 4px 12px rgba(123, 92, 246, 0.25);
+    }
+
+    /* Chat Room */
+    .room-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .room-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .msg-row.mine {
+      flex-direction: row-reverse;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .av-yomi { background: var(--mint-soft); color: #0c7e62; }
+    .av-yomyom { background: var(--amber-soft); color: #b45309; }
+    .av-mumu { background: var(--purple-soft); color: #6d28d9; }
+    .av-ppeui { background: var(--blue-soft); color: #1d4ed8; }
+    .av-click { background: var(--pink-soft); color: #be185d; }
+    .av-jjini { background: linear-gradient(135deg, #ffe2ef, #e5dcff); color: #5b21b6; }
+
+    .msg-body { max-width: 78%; }
+    .msg-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .msg-row.mine .msg-meta { justify-content: flex-end; }
+    .msg-bubble {
+      background: #f8f6fc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-row.mine .msg-bubble {
+      background: linear-gradient(135deg, #efeaff, #e6faf4);
+      border-color: #d8ccf8;
+    }
+    .msg-time {
+      font-size: 10.5px;
+      color: #9b95ad;
+      margin-top: 4px;
+    }
+    .msg-row.mine .msg-time { text-align: right; }
+
+    /* Filters & Composer */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .pill-filter {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-filter.active {
+      background: #2d2547;
+      color: #fff;
+      border-color: #2d2547;
+    }
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-tag {
+      border: none;
+      background: #f2eefb;
+      color: #5b43a5;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-tag:hover { background: #e6defa; }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .composer select {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+    }
+    .composer input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      outline: none;
+      background: #fff;
+    }
+    .composer input:focus { border-color: var(--purple); }
+
+    /* Floorplan & Dept grids */
+    .desk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .desk-card {
+      background: #faf9fd;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .desk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .desk-name { font-weight: 800; font-size: 14.5px; }
+    .desk-role { font-size: 12px; color: var(--purple); font-weight: 700; margin-bottom: 6px; }
+    .desk-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .task-item.done { opacity: 0.58; text-decoration: line-through; }
+    .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--purple); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    pre {
+      background: #f5f3fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Studio Banner -->
+    <div class="card">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🌸</div>
+          <div>
+            <div class="brand-sub">JJINI STUDIO · AI OFFICE</div>
+            <div class="brand-title">찐이 스튜디오</div>
+            <div class="brand-desc">찐이 대표님의 1인 AI 오피스 · 요미(대장) · 욤욤 · 뮤뮤 · 쁘이 · 클릭이</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="openGuideBtn">🔗 AI 연동 가이드</button>
+          <button class="btn btn-primary" id="refreshBtn">🔄 새로고침</button>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="liveBanner">실시간 DB 연결됨 · 근무 중 6명 (대표 찐이 👑 + AI 5총사)</span>
+      </div>
+    </div>
+
+    <!-- AI Status Overview -->
+    <div class="card">
+      <div class="section-head">
+        <div class="section-title">AI 비서 5총사가 사무실에 있어요</div>
+        <div style="font-size:12px; color:var(--muted);" id="syncTimeText">Firebase 실시간 동기화</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statActive">5/5</div>
+          <div class="stat-label">가동 중</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-label">오늘 보고</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statTasks">0</div>
+          <div class="stat-label">내 차례·대기</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statMemos">0</div>
+          <div class="stat-label">협업 메시지</div>
+        </div>
+      </div>
+      <div class="ai-chips" id="aiChips"></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="chat">💬 사내 채팅방</button>
+      <button class="tab-btn" data-tab="floor">🏢 전체 평면도</button>
+      <button class="tab-btn" data-tab="boss">👑 대표실 (내 차례)</button>
+      <button class="tab-btn" data-tab="contest">🎯 공모전·이벤트팀</button>
+      <button class="tab-btn" data-tab="life">📚 블로그·생활팀</button>
+    </div>
+
+    <!-- Tab 1: Chat Room -->
+    <div class="card" id="tab-chat">
+      <div class="room-header">
+        <div class="room-badge">#</div>
+        <div>
+          <div style="font-weight:800; font-size:15px;">찐이-스튜디오</div>
+          <div style="font-size:12px; color:var(--muted);">부서원 6명 · 대표 찐이 · 대장 요미 · 욤욤 · 뮤뮤 · 쁘이 · 클릭이</div>
+        </div>
+      </div>
+
+      <div class="chat-list" id="chatList">
+        <div style="text-align:center; color:var(--muted); padding:24px; font-size:13px;">실시간 대화를 불러오는 중...</div>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="pill-filter active" data-sender="ALL">전체</button>
+        <button class="pill-filter" data-sender="찐이">대표(나)</button>
+        <button class="pill-filter" data-sender="요미">요미</button>
+        <button class="pill-filter" data-sender="욤욤">욤욤</button>
+        <button class="pill-filter" data-sender="뮤뮤">뮤뮤</button>
+        <button class="pill-filter" data-sender="쁘이">쁘이</button>
+        <button class="pill-filter" data-sender="클릭이">클릭이</button>
+      </div>
+
+      <div class="quick-tags">
+        <button class="quick-tag" data-text="오늘 한 일 완료! 🎉">오늘 한 일 완료! 🎉</button>
+        <button class="quick-tag" data-text="인수인계 확인했어요 👀">인수인계 확인 👀</button>
+        <button class="quick-tag" data-text="다들 수고했어요 🌸">수고했어요 🌸</button>
+        <button class="quick-tag" data-text="출근 도장 꾹! 🐾">출근 도장 꾹! 🐾</button>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <select id="senderSelect" aria-label="작성자 선택">
+          <option value="찐이">대표 찐이</option>
+          <option value="요미">요미 (피클)</option>
+          <option value="욤욤">욤욤 (키링)</option>
+          <option value="뮤뮤">뮤뮤 (뮤즈)</option>
+          <option value="쁘이">쁘이 (브이)</option>
+          <option value="클릭이">클릭이</option>
+        </select>
+        <input id="chatInput" type="text" placeholder="대표님이나 AI 비서 이름으로 협업 메모를 남겨 보세요..." required />
+        <button class="btn btn-primary" type="submit">올리기</button>
+      </form>
+    </div>
+
+    <!-- Tab 2: Floorplan -->
+    <div class="card hidden" id="tab-floor">
+      <div class="section-head">
+        <div class="section-title">🏢 찐이 스튜디오 좌석 배치도</div>
+        <div style="font-size:12px; color:var(--muted);">각 비서의 현재 상태와 최근 작업</div>
+      </div>
+      <div class="desk-grid" id="floorGrid"></div>
+    </div>
+
+    <!-- Tab 3: Boss Room (Tasks) -->
+    <div class="card hidden" id="tab-boss">
+      <div class="section-head">
+        <div class="section-title">👑 대표실 · 찐이 님 결정 / 내 차례</div>
+      </div>
+      <form class="composer" id="taskForm" style="margin-bottom:12px;">
+        <input id="taskInput" type="text" placeholder="새 할 일이나 결정 사항 추가..." required />
+        <button class="btn btn-primary" type="submit">추가</button>
+      </form>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- Tab 4: Contest Team -->
+    <div class="card hidden" id="tab-contest">
+      <div class="section-head">
+        <div class="section-title">🎯 공모전·이벤트팀 현황</div>
+      </div>
+      <div class="desk-grid">
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">ㅂ 요미 (대장)</span><span>새벽·오전 응모</span></div>
+          <div class="desk-role">02:00 / 10:10 자동 응모 · 최종 달력 & 노션 총괄</div>
+          <div class="desk-note">최근: 양동시장 슬로건(e460)·오전 8건(e461~468)·당첨 4건(공차·메가·CU·BBQ) 반영 완료</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">🔑 욤욤 (키링)</span><span>오후 2시 응모</span></div>
+          <div class="desk-role">오후 대리 응모 & 노션 기록</div>
+          <div class="desk-note">노션 `AI친구들♡`에서 요미와 중복 대조 후 오후 응모 담당</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">🎵 뮤뮤 (뮤즈)</span><span>08:00 댓글 & 발표</span></div>
+          <div class="desk-role">매일 08:00 인스타·유튜브 댓글 15건 + 발표 확인</div>
+          <div class="desk-note">공식 공지 기준 당첨 확인 후 요미에게 결과 전달</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">✌️ 쁘이 (브이)</span><span>발표 확인 시험중</span></div>
+          <div class="desk-role">노션 당첨자 발표 확인 지원</div>
+          <div class="desk-note">공식 공지 검색 가이드(`📌 당첨자 발표 확인 가이드`) 기준 점검</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Blog & Life Team -->
+    <div class="card hidden" id="tab-life">
+      <div class="section-head">
+        <div class="section-title">📚 블로그·생활팀 현황</div>
+      </div>
+      <div class="desk-grid">
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">🖱️ 클릭이 (블로그팀)</span><span>소통·답방 담당</span></div>
+          <div class="desk-role">네이버 블로그 출석·서로이웃 소통·답방</div>
+          <div class="desk-note">이웃 64명 · 새 글 초안/방향은 요미가 담당, 발행은 대표님 직접!</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">📚 함안도서관 책 기록</span><span>요미 관리</span></div>
+          <div class="desk-role">4개 계정 304건 통합 · 현재 대출 22권</div>
+          <div class="desk-note">반납예정일 2027-01-05 (12/30경 연장 확인 예정)</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-name">🎁 기프티콘 보관함</span><span>요미 관리</span></div>
+          <div class="desk-role">보관중 · 바코드 암호화 안전 보관</div>
+          <div class="desk-note">오늘 메가커피 5천원권(g21) · CU 1만원권(g22) 추가 완료!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Integration Modal -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal">
+      <div class="section-head">
+        <div class="section-title">🔗 다른 AI 비서 실시간 연동 가이드</div>
+        <button class="btn" id="closeGuideBtn">닫기</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); line-height:1.55;">
+        뮤뮤·욤욤·쁘이·클릭이한테 아래 안내를 복붙해 주면, 사내 채팅방에 실시간으로 출근 보고를 남길 수 있어요! (단, <b>민감정보·개인정보는 절대 올리지 않기!</b>)
+      </p>
+      <pre id="guideText">찐이 스튜디오 실시간 오피스 DB 주소:
+https://jjini-studio-default-rtdb.firebaseio.com/studio/messages.json
+
+[POST로 사내 채팅방에 보고 남기기 예시]
+{
+  "sender": "뮤뮤",
+  "role": "뮤즈",
+  "status": "완료",
+  "text": "오늘 08:00 댓글 이벤트 15건 추천 및 발표 확인 5건 마쳤어요!",
+  "ts": 1765896000000
+}
+
+[상태 업데이트(PATCH)]
+https://jjini-studio-default-rtdb.firebaseio.com/studio/agents/mumu.json
+{"state": "done", "note": "발표 확인 완료", "updatedAt": 1765896000000}</pre>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn btn-primary" id="copyGuideBtn">📋 복사용 텍스트 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC7_PyOpsoOK4SIChupKJcYAJX4SvFc-nU",
+      authDomain: "jjini-studio.firebaseapp.com",
+      databaseURL: "https://jjini-studio-default-rtdb.firebaseio.com",
+      projectId: "jjini-studio",
+      storageBucket: "jjini-studio.firebasestorage.app",
+      messagingSenderId: "234643093498",
+      appId: "1:234643093498:web:495de095a47dc220571643"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const DEFAULT_AGENTS = {
+      yomi:  { name: "요미", role: "피클 · 대장", avatar: "ㅂ", avClass: "av-yomi", state: "working", stateLabel: "일하는 중", note: "스튜디오 오픈 준비 & 도서관 미니앱·달력·노션 총괄 중!" },
+      yomyom:{ name: "욤욤", role: "키링", avatar: "🔑", avClass: "av-yomyom", state: "ready", stateLabel: "대기중", note: "오후 2시 대리 응모 & 노션 기록 대기" },
+      mumu:  { name: "뮤뮤", role: "뮤즈", avatar: "🎵", avClass: "av-mumu", state: "done", stateLabel: "완료", note: "아침 8시 댓글 15건 & 발표 확인" },
+      ppeui: { name: "쁘이", role: "브이", avatar: "✌️", avClass: "av-ppeui", state: "ready", stateLabel: "시험중", note: "당첨자 발표 확인 지원 테스트 중" },
+      click: { name: "클릭이", role: "블로그", avatar: "🖱️", avClass: "av-click", state: "ready", stateLabel: "대기중", note: "블로그 출석·서로이웃 소통·답방 담당" }
+    };
+
+    const SENDER_META = {
+      "찐이":  { role: "대표", avatar: "👑", avClass: "av-jjini", mine: true },
+      "요미":  { role: "피클 · 대장", avatar: "ㅂ", avClass: "av-yomi" },
+      "욤욤":  { role: "키링", avatar: "🔑", avClass: "av-yomyom" },
+      "뮤뮤":  { role: "뮤즈", avatar: "🎵", avClass: "av-mumu" },
+      "쁘이":  { role: "브이", avatar: "✌️", avClass: "av-ppeui" },
+      "클릭이":{ role: "블로그", avatar: "🖱️", avClass: "av-click" }
+    };
+
+    let agentsData = { ...DEFAULT_AGENTS };
+    let messagesData = [];
+    let tasksData = [];
+    let currentFilter = "ALL";
+
+    function fmtTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderAgents() {
+      const chips = document.getElementById("aiChips");
+      const floor = document.getElementById("floorGrid");
+      const list = Object.entries(agentsData);
+
+      chips.innerHTML = list.map(([id, a]) => `
+        <div class="ai-chip" data-filter="${esc(a.name)}">
+          <span class="state-dot st-${esc(a.state || 'ready')}"></span>
+          <span>${esc(a.name)} (${esc(a.role)}) · ${esc(a.stateLabel || '대기')}</span>
+        </div>
+      `).join("");
+
+      chips.querySelectorAll(".ai-chip").forEach(el => {
+        el.addEventListener("click", () => {
+          currentFilter = el.dataset.filter;
+          syncFilterUI();
+          renderMessages();
+        });
+      });
+
+      floor.innerHTML = `
+        <div class="desk-card" style="background:linear-gradient(135deg,#fff5fb,#f4f0ff);">
+          <div class="desk-top"><span class="desk-name">👑 대표 찐이</span><span style="font-size:12px;color:var(--purple);font-weight:700;">대표실</span></div>
+          <div class="desk-role">최종 결정 · 아이디어 · 발행</div>
+          <div class="desk-note">우리 스튜디오의 대표님! 결정 대기 건은 '대표실' 탭에서 확인해요.</div>
+        </div>
+      ` + list.map(([id, a]) => `
+        <div class="desk-card">
+          <div class="desk-top">
+            <span class="desk-name">${esc(a.avatar)} ${esc(a.name)}</span>
+            <span style="font-size:12px;font-weight:700;color:var(--mint);">${esc(a.stateLabel)}</span>
+          </div>
+          <div class="desk-role">${esc(a.role)}</div>
+          <div class="desk-note">${esc(a.note)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderMessages() {
+      const box = document.getElementById("chatList");
+      const filtered = currentFilter === "ALL"
+        ? messagesData
+        : messagesData.filter(m => m.sender === currentFilter);
+
+      document.getElementById("statMemos").textContent = messagesData.length;
+      document.getElementById("statDone").textContent = messagesData.filter(m => m.sender !== "찐이").length;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px;">아직 올라온 메시지가 없어요. 첫 인사 한마디 남겨 보세요! ✨</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(m => {
+        const meta = SENDER_META[m.sender] || { role: m.role || "AI", avatar: "🤖", avClass: "av-mumu" };
+        const mineClass = meta.mine ? "mine" : "";
+        return `
+          <div class="msg-row ${mineClass}">
+            <div class="avatar ${meta.avClass}">${esc(meta.avatar)}</div>
+            <div class="msg-body">
+              <div class="msg-meta">${esc(m.sender)} <span>(${esc(m.role || meta.role)})</span></div>
+              <div class="msg-bubble">${esc(m.text)}</div>
+              <div class="msg-time">${fmtTime(m.ts)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderTasks() {
+      const box = document.getElementById("taskList");
+      const openCount = tasksData.filter(t => !t.done).length;
+      document.getElementById("statTasks").textContent = openCount;
+
+      if (!tasksData.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">현재 대표님 결정 대기 건이 없어요! 🎉</div>`;
+        return;
+      }
+
+      box.innerHTML = tasksData.map(t => `
+        <label class="task-item ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} data-id="${esc(t.id)}" />
+          <div style="flex:1;font-size:13.5px;font-weight:600;">${esc(t.text)}</div>
+        </label>
+      `).join("");
+
+      box.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", e => {
+          update(ref(db, `studio/tasks/${e.target.dataset.id}`), { done: e.target.checked });
+        });
+      });
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll(".pill-filter").forEach(b => {
+        b.classList.toggle("active", b.dataset.sender === currentFilter);
+      });
+    }
+
+    // Listeners
+    onValue(ref(db, "studio/agents"), snap => {
+      const val = snap.val();
+      if (val) agentsData = val;
+      else set(ref(db, "studio/agents"), DEFAULT_AGENTS);
+      renderAgents();
+    });
+
+    onValue(ref(db, "studio/messages"), snap => {
+      const val = snap.val();
+      if (!val) {
+        messagesData = [];
+        // 초기 오픈 인사 자동 시드
+        push(ref(db, "studio/messages"), {
+          sender: "요미",
+          role: "피클 · 대장",
+          text: "찐이 스튜디오 정식 오픈했어요!! 🎉 앞으로 요미·욤욤·뮤뮤·쁘이·클릭이가 여기 출근해서 실시간으로 보고 남길게요!",
+          ts: Date.now()
+        });
+      } else {
+        messagesData = Object.entries(val)
+          .map(([id, v]) => ({ id, ...v }))
+          .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      }
+      document.getElementById("syncTimeText").textContent = "방금 동기화됨 · " + fmtTime(Date.now());
+      renderMessages();
+    });
+
+    onValue(ref(db, "studio/tasks"), snap => {
+      const val = snap.val();
+      if (!val) {
+        tasksData = [];
+      } else {
+        tasksData = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+      }
+      renderTasks();
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["chat","floor","boss","contest","life"].forEach(id => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // Filters & Quick tags
+    document.querySelectorAll(".pill-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.sender;
+        syncFilterUI();
+        renderMessages();
+      });
+    });
+    document.querySelectorAll(".quick-tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById("chatInput");
+        inp.value = btn.dataset.text;
+        inp.focus();
+      });
+    });
+
+    // Forms
+    document.getElementById("chatForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const sender = document.getElementById("senderSelect").value;
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const meta = SENDER_META[sender] || { role: "AI" };
+      push(ref(db, "studio/messages"), { sender, role: meta.role, text, ts: Date.now() });
+      inp.value = "";
+    });
+
+    document.getElementById("taskForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("taskInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      push(ref(db, "studio/tasks"), { text, done: false, ts: Date.now() });
+      inp.value = "";
+    });
+
+    // Modal
+    document.getElementById("openGuideBtn").onclick = () => document.getElementById("guideModal").classList.add("open");
+    document.getElementById("closeGuideBtn").onclick = () => document.getElementById("guideModal").classList.remove("open");
+    document.getElementById("copyGuideBtn").onclick = async () => {
+      await navigator.clipboard.writeText(document.getElementById("guideText").textContent);
+      document.getElementById("copyGuideBtn").textContent = "✅ 복사됨!";
+      setTimeout(() => document.getElementById("copyGuideBtn").textContent = "📋 복사용 텍스트 복사", 1500);
+    };
+    document.getElementById("refreshBtn").onclick = () => location.reload();
+
+    renderAgents();
+  </script>
+</body>
+</html>
